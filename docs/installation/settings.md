@@ -56,11 +56,12 @@ Before switching Let's Encrypt on, choose **Test setup**. It runs the whole chec
 
 #### Reverse proxy files
 
-Mount the proxy's certificate directory read-only into OpenMeshTak. For certbot, uncomment this line in `docker-compose.yml` and restart with `docker compose up -d`:
+Mount only the TAK host's certificate folders read-only into OpenMeshTak, not the whole `/etc/letsencrypt`: it holds the private keys of every site on the server. Certbot's `live` files link into `archive`, so mount both. Uncomment these lines in `docker-compose.yml`, put in your TAK host name and restart with `docker compose up -d`:
 
 ```yaml
 volumes:
-  - /etc/letsencrypt:/server/certs:ro
+  - /etc/letsencrypt/live/tak.example.org:/server/certs/live/tak.example.org:ro
+  - /etc/letsencrypt/archive/tak.example.org:/server/certs/archive/tak.example.org:ro
 ```
 
 Then choose **Reverse proxy files** and enter both files relative to that directory, for certbot `live/tak.example.org/fullchain.pem` and `live/tak.example.org/privkey.pem`. OpenMeshTak reads only below `/server/certs` and checks the files every twelve hours, so a renewed certificate is used without any action.

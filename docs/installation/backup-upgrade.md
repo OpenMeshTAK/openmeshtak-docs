@@ -4,7 +4,7 @@ description: "Back up an OpenMeshTak installation and upgrade it to a new releas
 
 # Backup and upgrade
 
-All data of an installation lives in two places: the `core-data` Docker volume (database, uploads, certificates) and the root key in `.env` (or the `root_encryption_key` file, if you keep it there). A backup needs both.
+All data of an installation lives in two places: the `core-data` Docker volume (database, uploads, certificates) and the `root_encryption_key` file (or the root key in `.env`, if you keep it there). A backup needs both.
 
 ## Back up
 
@@ -19,7 +19,7 @@ docker run --rm \
 docker compose start core
 ```
 
-This creates `openmeshtak-<date>.tar.gz` next to the Compose file. Copy it, together with `.env` or the key file, to another machine. Store the key apart from the archive: anyone with both can read every stored secret.
+This creates `openmeshtak-<date>.tar.gz` next to the Compose file. Copy it, together with the key file or `.env`, to another machine. Store the key apart from the archive: anyone with both can read every stored secret.
 
 ## Restore
 
@@ -52,4 +52,19 @@ Put the matching `.env` or key file next to `docker-compose.yml` before starting
    ```
 
 Core updates the database on its first start. To go back, restore the backup and set the old version again. Do not start an older version on a database that a newer one has already updated.
+
+### Root key from `.env` to a file
+
+Your existing `docker-compose.yml` keeps working; an upgrade does not change it. The current sample reads the root key from the `root_encryption_key` file instead of `.env`. If you replace your Compose file with the new sample and your key is in `.env`, do one of these before `docker compose up -d`:
+
+- **Move the key to the file.** Use the same key, never a new one:
+
+  ```sh
+  grep '^ROOT_ENCRYPTION_KEY=' .env | cut -d= -f2- > root_encryption_key
+  sudo chown 1000:1000 root_encryption_key && chmod 400 root_encryption_key
+  ```
+
+  Then remove the `ROOT_ENCRYPTION_KEY` line from `.env`. Core refuses to start when both are set.
+
+- **Keep the key in `.env`.** In the new `docker-compose.yml`, remove both `secrets:` blocks and uncomment the `ROOT_ENCRYPTION_KEY` line.
 

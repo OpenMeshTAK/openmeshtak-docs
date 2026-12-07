@@ -21,13 +21,12 @@ Create a directory on the server and save this file as `docker-compose.yml` ([do
 
 Next to it, save the [.env example](/examples/openmeshtak.env.example.txt) as `.env`.
 
-## 2. Fill in `.env`
+## 2. Fill in `.env` and create the root key
 
 | Setting | Value |
 | --- | --- |
 | `OPENMESHTAK_VERSION` | Optional. Without it, the newest release (`latest`) runs. Set an exact release such as {{ $coreVersion }} to upgrade only when you choose. |
 | `PUBLIC_HOST` | The public DNS name without `https://`, for example `tak.example.org`. |
-| `ROOT_ENCRYPTION_KEY` | The root key, see below. |
 
 ::: tip latest or a fixed version?
 With `latest`, every `docker compose pull` can bring a new version, and OpenMeshTak updates its database on the next start. That is convenient, but make a [backup](/installation/backup-upgrade) before pulling. A fixed version only changes when you edit `.env`, so nothing updates by surprise, for example shortly before an event.
@@ -35,18 +34,20 @@ With `latest`, every `docker compose pull` can bring a new version, and OpenMesh
 
 ### The root key
 
-The root key is the installation's only secret. It encrypts stored secrets such as channel keys and the TAK certificate authority, and signs sign-in sessions. Create it once and paste the output as `ROOT_ENCRYPTION_KEY`:
+The root key is the installation's only secret. It encrypts stored secrets such as channel keys and the TAK certificate authority, and signs sign-in sessions. Create it once as the file `root_encryption_key` next to `docker-compose.yml`. OpenMeshTak runs as user 1000 in the container, so that user must be able to read it:
 
 ```sh
-openssl rand -base64 32
+openssl rand -base64 32 > root_encryption_key
+sudo chown 1000:1000 root_encryption_key
+chmod 400 root_encryption_key
 ```
 
-Copy it to a safe place right away and never change it. Without it, stored secrets cannot be read and a backup cannot be restored.
+Copy the key to a safe place right away and never change it. Without it, stored secrets cannot be read and a backup cannot be restored.
 
 Keep `.env` private and out of version control.
 
-::: details Keep the key in a separate file instead
-Save the key with `openssl rand -base64 32 > root_encryption_key` and `chmod 600 root_encryption_key`. In `docker-compose.yml`, remove the `ROOT_ENCRYPTION_KEY` line and uncomment both `secrets` blocks. Then `.env` contains no secret. Setting the key in both places stops OpenMeshTak from starting.
+::: details Hosting panel without files
+If your host cannot provide the file, set the key in `.env` as `ROOT_ENCRYPTION_KEY=<output of openssl rand -base64 32>`. In `docker-compose.yml`, remove both `secrets` blocks and uncomment the `ROOT_ENCRYPTION_KEY` line. Anyone who can inspect the container then sees the key. Setting the key in both places stops OpenMeshTak from starting.
 :::
 
 ## 3. Start

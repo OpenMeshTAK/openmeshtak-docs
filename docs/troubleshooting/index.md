@@ -12,7 +12,7 @@ For a quick check, open **Settings → System status**. It shows whether the dat
 
 | Symptom | Where to look |
 | --- | --- |
-| Core does not start | Run `docker compose logs core`. A port in use: [TAK ports](/installation/tak-ports#find-a-port-conflict). A missing or doubled root key: [Install](/installation/#the-root-key). |
+| Core does not start | Run `docker compose logs core`. A port in use: [TAK ports](/installation/tak-ports#find-a-port-conflict). A missing, unreadable or doubled root key: [Install](/installation/#the-root-key). |
 | The Web app is not reachable | [Reverse proxy](/installation/reverse-proxy#check) |
 | Live server log only updates slowly | The proxy does not pass WebSocket upgrades: [Reverse proxy](/installation/reverse-proxy#check) |
 | Password reset emails do not arrive | Email settings and test email: [Configure the installation](/installation/settings#general) |
