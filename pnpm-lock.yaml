@@ -9,8 +9,8 @@ importers:
   .:
     devDependencies:
       '@openmeshtak/sdk':
-        specifier: 0.4.3
-        version: 0.4.3
+        specifier: 0.4.4
+        version: 0.4.4
       '@scalar/api-reference':
         specifier: ^1.88.0
         version: 1.88.0(@oxc-project/types@0.156.0)(lightningcss@1.33.0)(rolldown@1.2.16)(tailwindcss@4.3.3)(typescript@6.0.3)(vite@8.3.5(@types/node@24.19.5)(yaml@2.9.1))(zod@4.6.7)
@@ -226,8 +226,8 @@ packages:
   '@marijn/find-cluster-break@1.0.4':
     resolution: {integrity: sha512-Wy0V7+SGUjnF9/TkiM1hKVDPj7jKXduPNboMVtHTA8dySMURWqfg/JZ9E2Sq8JgSJmkl7k7Qe9FLeMSrSraWmQ==}
 
-  '@openmeshtak/sdk@0.4.3':
-    resolution: {integrity: sha512-eXjALKUYiy7O7oIstAuCp0upjlVyC5ICJVcG/gFr/sExnpfEgEvZf/Obd4WEDXhU1bDexZSjdW0zbD0R41WzIQ==}
+  '@openmeshtak/sdk@0.4.4':
+    resolution: {integrity: sha512-FvYSp4KboqyzWioqG9YWid8CO8xG/ZX7b2CyLdlKGur1sNQWJwrNpzMoRrCR1G/Z0qldULf6A8zuI9hWcNw9tg==}
     engines: {node: '>=24.0.0', pnpm: '>=10.12.0'}
 
   '@oxc-project/types@0.156.0':
@@ -1868,7 +1868,7 @@ snapshots:
 
   '@marijn/find-cluster-break@1.0.4': {}
 
-  '@openmeshtak/sdk@0.4.3':
+  '@openmeshtak/sdk@0.4.4':
     dependencies:
       openapi-fetch: 0.17.0
 
